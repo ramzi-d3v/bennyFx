@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Noctura-Sans";
+  font-weight: 100 900;
+  font-style: normal;
+  src: url("/fonts/Noctura-Sans.woff") format("woff");
+  font-display: block;
+}
+
+@layer base {
+  body {
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Noctura-Sans", 'Geist', sans-serif;
+    letter-spacing: 0.01em;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes liquidReveal {
+  0% {
+    clip-path: circle(0% at 62% 64%);
+    transform: scale(1.08);
+  }
+  100% {
+    clip-path: circle(155% at 50% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes liquidOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0.45;
+    filter: blur(4px);
+  }
+}
+
+@keyframes liquidTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes liquidRing {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.animate-liquid-reveal {
+  animation: liquidReveal 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: clip-path, transform;
+}
+
+.animate-liquid-out {
+  animation: liquidOut 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-liquid-text {
+  animation: liquidTextIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-liquid-ring {
+  animation: liquidRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
