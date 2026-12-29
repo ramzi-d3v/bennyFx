@@ -51,7 +51,7 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
       </div>
 
       {/* Floating Minimal Navbar */}
-      <header className="relative z-30 max-w-7xl mx-auto px-6 sm:px-10 pt-7 flex items-center justify-between">
+      <header className="relative z-30 w-full max-w-7xl mx-auto px-5 sm:px-10 pt-7 flex items-center justify-between gap-4">
         <a href="#hero" className="flex items-center group">
           <span className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
             BenardFX<span className="text-amber-400">.</span>

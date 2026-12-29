@@ -88,12 +88,12 @@ export const WhatWeTeachSection: React.FC<WhatWeTeachSectionProps> = ({
               >
                 <svg
                   viewBox="0 0 130 165"
-                  className="w-[125px] h-[220px] opacity-45 group-hover:opacity-75 transition-opacity duration-300"
+                  className="w-[105px] sm:w-[125px] h-[195px] sm:h-[220px] opacity-65 group-hover:opacity-90 transition-opacity duration-300"
                 >
                   <defs>
                     <linearGradient id={`pkg-grad-${num}`} x1="0%" y1="0%" x2="85%" y2="0%">
-                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
-                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.05" />
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.1" />
                     </linearGradient>
                   </defs>
                   <text
@@ -112,7 +112,7 @@ export const WhatWeTeachSection: React.FC<WhatWeTeachSectionProps> = ({
               </div>
 
               {/* Overlapping Vertical Package Card */}
-              <div className="relative z-10 ml-[76px] sm:ml-[88px] w-full h-[270px] rounded-[14px] overflow-hidden bg-[#171A26] border border-white/15 group-hover:border-amber-400/70 shadow-2xl transition-all duration-300 group-hover:-translate-y-1.5 flex flex-col justify-between p-5">
+              <div className="relative z-10 ml-[72px] sm:ml-[88px] flex-1 min-w-0 h-[270px] rounded-[14px] overflow-hidden bg-[#171A26] border border-white/15 group-hover:border-amber-400/70 shadow-2xl transition-all duration-300 group-hover:-translate-y-1.5 flex flex-col justify-between p-5">
                 <img
                   src={image}
                   alt={name}
