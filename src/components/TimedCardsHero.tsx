@@ -100,13 +100,13 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
           {/* Left Editorial Thesis */}
           <div className="lg:col-span-5 space-y-4">
             <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-bold uppercase leading-[0.95] tracking-tight text-white">
-              LONDON
+              BENNY FX
               <br />
-              LIQUIDITY
+              GLOBAL DESK
             </h1>
 
             <p className="text-sm text-white/75 leading-relaxed max-w-md">
-              Targeting institutional sell-side sweeps below Asian range lows before expansion into daily fair value gaps with 0.5% capped risk.
+              Institutional FX execution, advanced AI trading automation, and risk-managed account strategies built for ambitious growth.
             </p>
 
             {/* Bookmark + CTA */}
