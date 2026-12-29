@@ -32,7 +32,7 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[760px] h-screen max-h-[940px] overflow-hidden bg-[#0B1120] text-white select-none"
+      className="relative w-full min-h-[100svh] sm:h-screen sm:max-h-[940px] overflow-hidden bg-[#0B1120] text-white select-none flex flex-col justify-between"
     >
       {/* Static Full-bleed Hero Background */}
       <div className="absolute inset-0 z-0">
@@ -95,8 +95,8 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
       </header>
 
       {/* Main Content Grid */}
-      <div className="relative z-20 max-w-7xl mx-auto px-6 sm:px-10 h-[calc(100%-88px)] flex flex-col justify-end pb-12 lg:pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-10 pt-10 pb-8 sm:pb-12 lg:pb-14 mt-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-end">
           {/* Left Editorial Thesis */}
           <div className="lg:col-span-5 space-y-4">
             <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-bold uppercase leading-[0.95] tracking-tight text-white">
@@ -135,13 +135,13 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
             </div>
           </div>
 
-          {/* Right Media Cards Row (No Carousel, No Progress Bars) */}
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          {/* Right Media Cards (Horizontal Carousel on Mobile/xsm, 4-Col Grid on sm+) */}
+          <div className="lg:col-span-7 min-w-0">
+            <div className="flex sm:grid sm:grid-cols-4 gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {heroCards.map((slide) => (
                 <div
                   key={slide.id}
-                  className="group relative h-52 sm:h-60 rounded-2xl overflow-hidden shadow-2xl border border-white/15 hover:border-amber-400/70 hover:-translate-y-1.5 transition-all duration-500"
+                  className="group relative shrink-0 w-[62%] xs:w-[54%] sm:w-auto snap-start h-48 sm:h-60 rounded-2xl overflow-hidden shadow-2xl border border-white/15 hover:border-amber-400/70 hover:-translate-y-1.5 transition-all duration-500"
                 >
                   {renderMedia(
                     slide,
