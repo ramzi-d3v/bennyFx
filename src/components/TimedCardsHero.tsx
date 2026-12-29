@@ -39,7 +39,7 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
         <img
           src="/media/hero-photo.jpg"
           alt="BenardFX Hero"
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-bottom"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#090E1A]/90 via-[#090E1A]/55 to-[#090E1A]/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090E1A]/85 via-transparent to-[#090E1A]/50" />
