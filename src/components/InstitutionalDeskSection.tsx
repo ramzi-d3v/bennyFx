@@ -1,4 +1,5 @@
 import React from 'react';
+import { AutoPlayVideo } from './AutoPlayVideo';
 
 export const InstitutionalDeskSection: React.FC = () => {
   return (
@@ -63,23 +64,15 @@ export const InstitutionalDeskSection: React.FC = () => {
           {/* Right Wide Container: Two Videos Side-by-Side */}
           <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="h-[320px] sm:h-[380px] rounded-[24px] overflow-hidden bg-black shadow-xl border border-slate-200/80">
-              <video
+              <AutoPlayVideo
                 src="/media/account-mgmt-vid.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div className="h-[320px] sm:h-[380px] rounded-[24px] overflow-hidden bg-black shadow-xl border border-slate-200/80">
-              <video
+              <AutoPlayVideo
                 src="/media/account-mgmt-vid-2.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
                 className="w-full h-full object-cover"
               />
             </div>

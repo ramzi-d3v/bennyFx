@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Bookmark, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { HERO_SLIDES } from '../data/forexData';
+import { AutoPlayVideo } from './AutoPlayVideo';
 
 interface TimedCardsHeroProps {
   onOpenContact: () => void;
@@ -18,14 +19,7 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
 
   const renderMedia = (slide: (typeof HERO_SLIDES)[number], className: string) =>
     slide.mediaType === 'video' ? (
-      <video
-        src={slide.image}
-        autoPlay
-        muted
-        loop
-        playsInline
-        className={className}
-      />
+      <AutoPlayVideo src={slide.image} className={className} />
     ) : (
       <img
         src={slide.image}

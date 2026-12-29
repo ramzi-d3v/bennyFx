@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AutoPlayVideo } from './AutoPlayVideo';
 
 const DIARY_VIDEOS = [
   { id: 'v1', src: '/media/hero-vid-1.mp4' },
@@ -86,12 +87,8 @@ export const TradingDiarySection: React.FC = () => {
                   isCenter ? 'ring-1 ring-slate-900/10' : ''
                 } ${absOffset > 2 ? 'pointer-events-none opacity-0' : ''}`}
               >
-                <video
+                <AutoPlayVideo
                   src={video.src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
                   className="w-full h-full object-cover"
                 />
               </div>
