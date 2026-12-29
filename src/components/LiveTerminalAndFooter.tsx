@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { CheckCircle2, Send } from 'lucide-react';
+import React from 'react';
 import { openTelegramApp, openWhatsAppApp } from '../utils/deepLinks';
 
 interface LiveTerminalAndFooterProps {
@@ -9,15 +8,6 @@ interface LiveTerminalAndFooterProps {
 export const LiveTerminalAndFooter: React.FC<LiveTerminalAndFooterProps> = ({
   onOpenContact,
 }) => {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-  };
 
   return (
     <section id="terminal" className="w-full bg-white">
@@ -78,44 +68,16 @@ export const LiveTerminalAndFooter: React.FC<LiveTerminalAndFooterProps> = ({
       <footer className="w-full px-6 sm:px-10 py-14 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-            {/* Left Brand + Newsletter */}
-            <div className="md:col-span-4 space-y-4">
+            {/* Left Brand */}
+            <div className="md:col-span-4 space-y-3">
               <a href="#hero" className="inline-block">
                 <span className="font-display text-3xl font-bold tracking-tight text-slate-950">
                   BenardFX<span className="text-amber-500">.</span>
                 </span>
               </a>
-              <p className="text-xs text-slate-500">
-                Subscribe to weekly macro &amp; London session outlooks.
+              <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
+                Institutional FX, AI bot execution, and risk-managed account strategies.
               </p>
-
-              {subscribed ? (
-                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3.5 py-2.5 rounded-full">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>You&apos;re on the Sunday macro brief list.</span>
-                </div>
-              ) : (
-                <form
-                  onSubmit={handleSubscribe}
-                  className="flex items-center bg-slate-100 rounded-full p-1 pl-4 max-w-xs border border-slate-200"
-                >
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none flex-1"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Subscribe"
-                    className="w-8 h-8 rounded-full bg-[#3B6B96] hover:bg-[#2C567D] text-white flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              )}
             </div>
 
             {/* Link Columns */}
