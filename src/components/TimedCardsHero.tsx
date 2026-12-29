@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Bookmark, Search } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Bookmark, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { HERO_SLIDES } from '../data/forexData';
 
 interface TimedCardsHeroProps {
@@ -8,8 +8,13 @@ interface TimedCardsHeroProps {
 
 export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact }) => {
   const [bookmarked, setBookmarked] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const heroCards = HERO_SLIDES.slice(1, 5);
+
+  const scrollCarousel = (dir: -1 | 1) => {
+    carouselRef.current?.scrollBy({ left: dir * 172, behavior: 'smooth' });
+  };
 
   const renderMedia = (slide: (typeof HERO_SLIDES)[number], className: string) =>
     slide.mediaType === 'video' ? (
@@ -135,13 +140,16 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
             </div>
           </div>
 
-          {/* Right Media Cards (Horizontal Carousel on Mobile/xsm, 4-Col Grid on sm+) */}
+          {/* Right Media Cards (Horizontal Carousel on Mobile/xs with Prev/Next, 4-Col Grid on sm+) */}
           <div className="lg:col-span-7 min-w-0">
-            <div className="flex sm:grid sm:grid-cols-4 gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div
+              ref={carouselRef}
+              className="flex sm:grid sm:grid-cols-4 gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            >
               {heroCards.map((slide) => (
                 <div
                   key={slide.id}
-                  className="group relative shrink-0 w-[62%] xs:w-[54%] sm:w-auto snap-start h-48 sm:h-60 rounded-2xl overflow-hidden shadow-2xl border border-white/15 hover:border-amber-400/70 hover:-translate-y-1.5 transition-all duration-500"
+                  className="group relative shrink-0 w-[158px] sm:w-auto snap-start h-52 sm:h-60 rounded-2xl overflow-hidden shadow-2xl border border-white/15 hover:border-amber-400/70 hover:-translate-y-1.5 transition-all duration-500"
                 >
                   {renderMedia(
                     slide,
@@ -150,6 +158,26 @@ export const TimedCardsHero: React.FC<TimedCardsHeroProps> = ({ onOpenContact })
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 </div>
               ))}
+            </div>
+
+            {/* Mobile (xs) Carousel Slide Buttons */}
+            <div className="flex sm:hidden items-center gap-2.5 mt-3">
+              <button
+                type="button"
+                onClick={() => scrollCarousel(-1)}
+                aria-label="Slide hero cards left"
+                className="w-9 h-9 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCarousel(1)}
+                aria-label="Slide hero cards right"
+                className="w-9 h-9 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
