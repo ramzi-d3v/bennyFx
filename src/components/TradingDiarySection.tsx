@@ -31,7 +31,7 @@ export const TradingDiarySection: React.FC = () => {
   };
 
   return (
-    <section id="diary" className="py-12 sm:py-16 px-4 sm:px-6 bg-white overflow-hidden">
+    <section id="diary" className="py-12 sm:py-16 px-6 sm:px-10 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* Centered Header */}
         <div className="text-center max-w-xl mx-auto space-y-2.5">
